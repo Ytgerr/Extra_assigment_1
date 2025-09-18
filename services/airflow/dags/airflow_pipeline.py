@@ -33,7 +33,7 @@ with DAG(
 
     deploy = BashOperator(
         task_id='deploy',
-        bash_command=f'cd {os.path.join(REPO_ROOT, "code", "deployment")} && docker-compose up --build'
+        bash_command=f'cd {os.path.join(REPO_ROOT, "code", "deployment")} && docker-compose up --build -d'
     )
 
     data_engineering >> model_train >> deploy

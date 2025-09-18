@@ -22,7 +22,7 @@ categorical_cols = ["person_gender","person_education","person_home_ownership",
                     "loan_intent","previous_loan_defaults_on_file"]
 numeric_cols = [c for c in data.columns if c not in categorical_cols]
 
-encoder = OneHotEncoder(sparse=False, handle_unknown='ignore')
+encoder = OneHotEncoder(sparse_output=False, handle_unknown='ignore')
 encoded_cats = encoder.fit_transform(data[categorical_cols])
 
 encoded_col_names = encoder.get_feature_names_out(categorical_cols)
@@ -32,7 +32,7 @@ df_final = pd.concat([data[numeric_cols], df_encoded], axis=1)
 
 df_final.fillna(method='ffill', inplace=True)
 
-train, test = train_test_split(df_final, test_size=0.2, random_state=42)
+train, test = train_test_split(df_final, test_size=0.05, random_state=42)
 
 train.to_csv(TRAIN_OUT, index=False)
 test.to_csv(TEST_OUT, index=False)

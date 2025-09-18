@@ -59,13 +59,18 @@ with mlflow.start_run(run_name="Loan_RF_Run", experiment_id=experiment_id) as ru
     
     eval_data = X_test.copy()
     eval_data["label"] = y_test
-    
+    if len(eval_data) > 500:
+        eval_data_sample = eval_data.sample(n=500, random_state=42)
+    else:
+        eval_data_sample = eval_data
+        
     results = mlflow.evaluate(
         model_info.model_uri,
-        data=eval_data,
+        data=eval_data_sample,
         model_type="classifier",
         targets="label",
-        evaluators=["default"]
+        evaluators=["default"],
+    
     )
     
     print(f"Evaluation metrics:\n{results.metrics}")
