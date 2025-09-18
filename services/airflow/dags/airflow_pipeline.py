@@ -14,9 +14,9 @@ default_args = {
 }
 
 with DAG( 
-    dag_id = 'data_pipeline',
+    dag_id = 'ml_pipeline',
     default_args=default_args,
-    schedule_interval = "*/5 * * * *",
+    schedule = "*/5 * * * *",
     start_date = datetime(2025, 1, 1),
     catchup = False,
     max_active_runs = 1,
@@ -33,7 +33,7 @@ with DAG(
 
     deploy = BashOperator(
         task_id='deploy',
-        bash_command=f'cd {os.path.join(REPO_ROOT, "code", "deployment")} && docker-compose up --build -d'
+        bash_command=f'cd {os.path.join(REPO_ROOT, "code", "deployment")} && docker-compose up --build'
     )
 
     data_engineering >> model_train >> deploy
